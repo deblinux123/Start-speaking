@@ -6,12 +6,13 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	_ "github.com/joho/godotenv/autoload"
 )
 
 var JWTKey = mustLoadToken()
 
 func mustLoadToken() []byte {
-	k := os.Getenv("JWT_TOKEN")
+	k := os.Getenv("JWT_SECRET")
 
 	if len(k) < 32 {
 		panic("JWT_SECRET must be set (at least 32 chars)")
